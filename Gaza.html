@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>October 7th: Two years on</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Palatino, "Palatino Linotype", "Book Antiqua", serif;
+      background: #fafafa;
+      color: #222;
+    }
+
+    /* -----------------------------
+       HEADER SECTION (NORMAL FLOW)
+       ----------------------------- */
+    .content-section {
+      padding: 4rem 10% 1rem;
+      background: #fff;
+    }
+
+    .content-section h1, .content-section h2 {
+      margin-bottom: 1rem;
+    }
+
+    .content-section p {
+      max-width: 700px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ------------------------------------
+       SCROLLYTELLING WRAPPER IN NORMAL FLOW
+       ------------------------------------ */
+    .scrolly-wrapper {
+      position: relative;
+      width: 100%;
+      margin: 0;
+    }
+
+    /* ------------------------------------
+       STICKY IMAGE CONTAINER (THE KEY FIX)
+       ------------------------------------ */
+    .image-container {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .image-container img {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.3s ease-in-out;
+    }
+
+    .image-container img.active {
+      opacity: 1;
+    }
+
+    /* ------------------------------------
+       STORY SECTIONS
+       ------------------------------------ */
+    section.story {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10%;
+    }
+
+    .text-box {
+      background: rgba(255,255,255,0.92);
+      padding: 2rem 2rem;
+      border-radius: 12px;
+      max-width: 400px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      opacity: 0;
+      transform: translateX(80px);
+      transition: all 0.7s ease;
+    }
+
+    .text-box h2 {
+      font-size: 1.2rem;   /* try 1.2–1.6rem depending on taste */
+      margin-bottom: 0.5rem;
+    }
+
+    .text-box.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* -----------------------------
+       END MARKER (unsticks images)
+       ----------------------------- */
+    .scrolly-end {
+      height: 100vh;
+      background: transparent;
+    }
+
+    /* ------------------------------------
+       FLOURISH + AFTER CONTENT
+       ------------------------------------ */
+    .flourish-section {
+      padding: 6rem 10%;
+      background: #fff;
+      text-align: center;
+    }
+
+    iframe {
+      width: 80%;
+      height: 600px;
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- HEADER (NORMAL FLOW) -->
+  <section class="content-section">
+    <h1>October 7th: Two years on</h1>
+    <p><i>Mapping the scale of destruction in Gaza</i></p>
+  </section>
+
+  <!-- -----------------------------
+       SCROLLYTELLING REGION
+       ----------------------------- -->
+  <div class="scrolly-wrapper">
+
+    <!-- STICKY IMAGE CONTAINER -->
+    <div class="image-container">
+      <img src="https://i.ibb.co/5XpYDVz3/Gaza-Clear.png" class="active" />
+      <img src="https://i.ibb.co/20KmRj3B/Gaza-November-2023.png" />
+      <img src="https://i.ibb.co/YGYPB0R/Gaza-July-2024.png" />
+      <img src="https://i.ibb.co/0bGDwYf/Gaza-July-2025.png" />
+    </div>
+
+    <!-- TEXT PANELS -->
+    <section class="story">
+      <div class="text-box">
+        <p>Israel began its bombing campaign in Gaza hours after the events of October 7th.</p>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="text-box">
+        <h2>November 2023</h2>
+        <p>A month later, more than 6,000 buildings had been destroyed, according to UN satellite images.</p>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="text-box">
+        <h2>July 2024</h2>
+        <p>This rose to 46,000 by the following July.</p>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="text-box">
+        <h2>July 2025</h2>
+        <p>The most recent available figures show 52,000 buildings had been destroyed, with 66% of structures destroyed or damaged across the entirety of Gaza.</p>
+      </div>
+    </section>
+
+    <!-- END MARKER TO UN-STICK THE IMAGE -->
+    <div class="scrolly-end"></div>
+  </div>
+
+  <!-- ======================================
+       NORMAL CONTENT BELOW — NO OVERLAP
+       ====================================== -->
+
+  <script>
+    const images = document.querySelectorAll('.image-container img');
+    const storySections = document.querySelectorAll('section.story');
+
+    // Fade + text reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const index = [...storySections].indexOf(entry.target);
+        if (entry.isIntersecting) {
+          images.forEach((img, i) => img.classList.toggle('active', i === index));
+          entry.target.querySelector('.text-box').classList.add('visible');
+        }
+      });
+    }, { threshold: 0.6 });
+
+    storySections.forEach(sec => observer.observe(sec));
+  </script>
+
+</body>
+</html>

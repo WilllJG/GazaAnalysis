@@ -10,18 +10,15 @@
 
     body {
       font-family: Palatino, "Palatino Linotype", "Book Antiqua", serif;
-      background: #FFFFFF;
+      background: #fafafa;
       color: #222;
-
-        max-width: 1000px;
-        margin: 0 auto;
     }
 
     /* -----------------------------
        HEADER SECTION (NORMAL FLOW)
        ----------------------------- */
     .content-section {
-      padding: 4rem 10% 1rem;
+      padding: 2rem 10% 1rem;
       background: #fff;
     }
 
@@ -30,8 +27,14 @@
     }
 
     .content-section p {
-      max-width: 700px;
+      max-width: 900px;
       margin-bottom: 1.5rem;
+      line-height: 2rem;
+      font-size: 1.3rem; 
+    }
+
+    .content-section a {
+      color: steelblue;
     }
 
     /* ------------------------------------
@@ -81,6 +84,8 @@
     .text-box {
       background: rgba(255,255,255,0.92);
       padding: 2rem 2rem;
+      font-size: 1.3rem;
+      line-height: 2rem;
       border-radius: 12px;
       max-width: 400px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.25);
@@ -90,7 +95,7 @@
     }
 
     .text-box h2 {
-      font-size: 1.2rem;   /* try 1.2–1.6rem depending on taste */
+      font-size: 1.3rem;   /* try 1.2–1.6rem depending on taste */
       margin-bottom: 0.5rem;
     }
 
@@ -111,17 +116,18 @@
        FLOURISH + AFTER CONTENT
        ------------------------------------ */
     .flourish-section {
-      padding: 6rem 10%;
+      padding: none;
       background: #fff;
       text-align: center;
     }
 
     iframe {
-      width: 80%;
-      height: 600px;
-      border: none;
-      border-radius: 10px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      width: 100%;
+      padding: 1rem 15% 1rem 8%;
+      height: 500px;
+      border: 10%;
+      border-radius: none;
+      box-shadow: none;
     }
   </style>
 
@@ -132,6 +138,11 @@
   <section class="content-section">
     <h1>October 7th: Two years on</h1>
     <p><i>Mapping the scale of destruction in Gaza</i></p>
+    <p size = 1><b>Will Grimond</b></p>
+  </section>
+
+  <section class="content-section">
+    <p>Despite a fractious ceasefire in late 2025, much of Gaza lies in rubble. Using satellite analysis from the UN, we chart the course of the war from above.</p>
   </section>
 
   <!-- -----------------------------
@@ -141,10 +152,10 @@
 
     <!-- STICKY IMAGE CONTAINER -->
     <div class="image-container">
-      <img src="https://i.ibb.co/C5wwTcTM/Gaza-map-blank.png" class="active" />
-      <img src="https://i.ibb.co/yn9h7N69/Gaza-Map-7th-November.png" />
-      <img src="https://i.ibb.co/Z16nm7sf/Gaza-Map-Septmber-2024.png" />
-      <img src="https://i.ibb.co/JFghN9Mk/Gaza-Map-October-2025.png" />
+      <img src="https://i.ibb.co/5XpYDVz3/Gaza-Clear.png" class="active" />
+      <img src="https://i.ibb.co/20KmRj3B/Gaza-November-2023.png" />
+      <img src="https://i.ibb.co/YGYPB0R/Gaza-July-2024.png" />
+      <img src="https://i.ibb.co/0bGDwYf/Gaza-July-2025.png" />
     </div>
 
     <!-- TEXT PANELS -->
@@ -171,7 +182,7 @@
     <section class="story">
       <div class="text-box">
         <h2>October 2025</h2>
-        <p>The most recent available figures show more than 123,000 buildings had been destroyed. Across Gaza, 66% of structures have been destroyed or damaged.</p>
+        <p>The most recent available figures show more than 123,000 buildings had been destroyed. Across Gaza, 81% of structures have been destroyed or damaged.</p>
       </div>
     </section>
 
@@ -200,6 +211,32 @@
 
     storySections.forEach(sec => observer.observe(sec));
   </script>
+
+  <section class="content-section">
+    <p>These figures were obtained from <a href="https://unosat.org/">UNOSAT</a>, which uses satellite imagery and cutting-edge tools to assess the scale of damage in conflict zones, or after natural disasters.
+    </br></br>Images were captured and analysed over the course of the Gaza War. Building damage was intense in the opening months, with more than 100,000 destroyed or damaged by the start of 2024. 
+    A major offensive by Israel last May could have contributed to an uptick in building destruction in the summer of 2025.</br></br>
+    </p>
+    <h2>Building damage in Gaza, October 2023 onwards</h2>
+  </section>
+
+<iframe class ="flourish-section" iframe src='https://flo.uri.sh/visualisation/28191553/embed' title='Interactive or visual content' class='flourish-embed-iframe' frameborder='0' scrolling='no' sandbox='allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation'></iframe>
+
+  <section class="content-section">
+    <p>These figures also suggest that damage is worsening, with destroyed buildings taking up a larger share of the nearly 200,000 buildings impacted by the war.</p>
+    <p>This data also sheds light on which parts of Gaza have suffered most, with major population centres seeing the greatest amount of damage. Gaza City, in the north of the territory, has fared worse than any other municipality. This was followed by Rafah and Khan Yunis, which underwent significant bombing towards the end of the war.
+    </br></br>
+    </p>
+    <h2>Building damage in October 2025, top 10 municipalities</h2>
+  </section>
+
+ <iframe class ="flourish-section" iframe src='https://flo.uri.sh/visualisation/28192536/embed' title='Interactive or visual content' class='flourish-embed-iframe' frameborder='0' scrolling='no' style='width:100%;height:600px;' sandbox='allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation'></iframe>
+
+  <section class="content-section">
+  <p>Each one of these is an individual structure, which may contain multiple homes. UNOSAT estimates more than 320,000 individual housing units have been damaged over the course of the war.</p>
+</section>
+
+
 
 </body>
 </html>
